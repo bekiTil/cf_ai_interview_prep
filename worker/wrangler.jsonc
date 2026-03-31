@@ -1,0 +1,22 @@
+{
+  "name": "worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-03-01",
+  "ai": {
+    "binding": "AI"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "INTERVIEW_SESSION",
+        "class_name": "InterviewSession"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_classes": ["InterviewSession"]
+    }
+  ]
+}

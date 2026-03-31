@@ -1,0 +1,92 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.stepCircle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.step.active .stepCircle {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+  animation: pulse 2s infinite;
+}
+
+.step.completed .stepCircle {
+  border-color: var(--success);
+  background: var(--success);
+}
+
+.stepLabel {
+  font-size: 0.875rem;
+  color: var(--text-dim);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.step.active .stepLabel {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.step.completed .stepLabel {
+  color: var(--success);
+}
+
+.connector {
+  width: 60px;
+  height: 2px;
+  background: var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.connector::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  background: var(--success);
+  transition: width 0.5s ease;
+}
+
+.connector.completed::after {
+  width: 100%;
+}
+
+.checkmark {
+  color: white;
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .stepLabel {
+    display: none;
+  }
+
+  .connector {
+    width: 40px;
+  }
+}

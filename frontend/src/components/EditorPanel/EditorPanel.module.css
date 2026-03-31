@@ -1,0 +1,14 @@
+.panel {
+  flex: 2;
+  background: var(--bg-panel);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: stagger-in 0.6s ease 0.1s both;
+}
+
+@media (max-width: 768px) {
+  .panel {
+    flex: 1;
+  }
+}

@@ -1,0 +1,6 @@
+# Development environment variables for Cloudflare Worker
+# Copy this file to .dev.vars and fill in your values
+
+# These are automatically provided by Cloudflare in production
+# No additional secrets needed - Workers AI and Durable Objects
+# are configured via wrangler.jsonc bindings
